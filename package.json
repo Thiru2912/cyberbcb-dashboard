@@ -1,0 +1,36 @@
+{
+  "name": "cyberbcb-monorepo",
+  "version": "1.0.0",
+  "description": "CyberBCB - Monorepo for Admin and Student interfaces with shared backend",
+  "private": true,
+  "workspaces": [
+    "frontend/admin",
+    "frontend/student",
+    "backend"
+  ],
+  "scripts": {
+    "dev:admin": "cd frontend/admin && npm run dev",
+    "dev:student": "cd frontend/student && npm run dev",
+    "dev:backend": "cd backend && npm run dev",
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:admin\" \"npm run dev:student\"",
+    "build:admin": "cd frontend/admin && npm run build",
+    "build:student": "cd frontend/student && npm run build",
+    "build:backend": "cd backend && npm run start",
+    "build": "npm run build:admin && npm run build:student",
+    "install:all": "npm install && cd frontend/admin && npm install && cd ../student && npm install && cd ../../backend && npm install",
+    "start:backend": "cd backend && npm start"
+  },
+  "keywords": [
+    "cyberbcb",
+    "monorepo",
+    "cybersecurity",
+    "assessment",
+    "education"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
+
